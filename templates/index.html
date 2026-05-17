@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Dashboard | Task Manager
+{% endblock %}
+
+{% block content %}
+    <h2>Welcome back, {{ user.name }}!</h2>
+    <p>Role: <span style="background: #007BFF; color: white; padding: 3px 8px; border-radius: 3px;">{{ user.role }}</span></p>
+    
+    <hr>
+
+    <h3>Your Pending Tasks</h3>
+    
+    {% if tasks %}
+        <ul>
+            {% for task in tasks %}
+                <li>
+                    <strong>{{ task.title }}</strong> - 
+                    {% if task.completed %}
+                        <span style="color: green;">✔ Completed</span>
+                    {% else %}
+                        <span style="color: red;">⏳ Pending</span>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Hooray! You have no tasks for today.</p>
+    {% endif %}
+{% endblock %}
